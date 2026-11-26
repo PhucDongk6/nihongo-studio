@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nihongo Studio — Học Chữ Hán, 214 Bộ Thủ, Từ Vựng & Ngữ Pháp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-kanji" aria-hidden="true">漢</span>
+          <div class="brand-text">
+            <span class="brand-name">Nihongo Studio</span>
+            <span class="brand-sub">Tối giản · Tập trung · Sâu sắc</span>
+          </div>
+        </div>
+
+        <nav class="module-tabs" aria-label="Phân mục học tập">
+          <button class="module-tab is-active" data-module="kanji" type="button">
+            Chữ Hán <span class="tab-count" id="total-kanji-badge">285</span>
+          </button>
+          <button class="module-tab" data-module="radicals" type="button">
+            214 Bộ thủ <span class="tab-count" id="total-radicals-badge">214</span>
+          </button>
+          <button class="module-tab" data-module="vocab" type="button">
+            Từ vựng <span class="tab-soon">Sắp tới</span>
+          </button>
+          <button class="module-tab" data-module="grammar" type="button">
+            Ngữ pháp <span class="tab-soon">Sắp tới</span>
+          </button>
+        </nav>
+
+        <div class="topbar-actions">
+          <div class="progress-pill" title="Tiến độ đã nhớ của mục hiện tại">
+            <span class="progress-label">Đã nhớ</span>
+            <strong id="global-progress-text">0 / 285</strong>
+          </div>
+          <button id="open-search-btn" class="icon-btn" type="button" title="Tìm kiếm nhanh (/)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span>Tìm kiếm</span>
+            <kbd>/</kbd>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+      <!-- MODULE 1: KANJI -->
+      <section id="module-kanji" class="module-panel is-active" aria-label="Học Chữ Hán">
+        <div class="curriculum-bar">
+          <div class="week-row">
+            <span class="selector-label">Tuần học</span>
+            <div id="week-pills" class="pill-group" role="tablist" aria-label="Chọn tuần"></div>
+          </div>
+
+          <div class="day-row">
+            <span class="selector-label" id="week-subtitle">Chọn ngày</span>
+            <div id="day-pills" class="pill-group" role="tablist" aria-label="Chọn ngày"></div>
+          </div>
+        </div>
+
+        <div class="study-toolbar">
+          <div class="toolbar-left">
+            <div class="segmented" role="group" aria-label="Lọc thẻ">
+              <button class="seg-btn is-active" data-filter="all" type="button">
+                Tất cả (<span id="filter-all-count">0</span>)
+              </button>
+              <button class="seg-btn" data-filter="forgot" type="button">
+                Chưa nhớ (<span id="filter-forgot-count">0</span>)
+              </button>
+            </div>
+
+            <button id="shuffle-btn" class="ghost-btn" type="button" title="Xáo trộn thứ tự thẻ">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+              </svg>
+              <span>Trộn thẻ</span>
+            </button>
+          </div>
+
+          <div class="toolbar-right">
+            <div class="segmented" role="group" aria-label="Chế độ xem">
+              <button class="seg-btn is-active" data-view="flashcard" type="button">Lật thẻ</button>
+              <button class="seg-btn" data-view="list" type="button">Danh sách</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="empty-state" class="empty-state is-hidden">
+          <div class="empty-box">
+            <p class="empty-kanji">完</p>
+            <h3>Không có chữ nào trong mục "Chưa nhớ"</h3>
+            <p>Bạn đã xử lý xong hoặc chưa đánh dấu chữ nào là chưa nhớ trong phạm vi này.</p>
+            <button id="reset-filter-btn" class="btn-velvet" type="button">Xem tất cả thẻ</button>
+          </div>
+        </div>
+
+        <div id="flashcard-view" class="study-stage">
+          <div class="deck-progress">
+            <div class="deck-progress-info">
+              <span id="deck-context-label">Tuần 1 · Ngày 1</span>
+              <span id="deck-counter">1 / 8</span>
+            </div>
+            <div class="deck-progress-track">
+              <div id="deck-progress-fill" class="deck-progress-fill"></div>
+            </div>
+          </div>
+
+          <div id="card-perspective" class="card-perspective">
+            <div id="flashcard" class="flashcard" tabindex="0" role="button" aria-label="Thẻ chữ Hán, bấm để lật">
+              <div class="card-face card-front">
+                <div class="card-meta">
+                  <span class="meta-location" id="front-location">Tuần 1 · Ngày 1</span>
+                  <span class="meta-status" id="front-status"></span>
+                </div>
+
+                <div class="front-center">
+                  <div id="front-kanji" class="kanji-hero">駐</div>
+                </div>
+
+                <div class="card-footer-hint">
+                  <span>Bấm vào thẻ hoặc nhấn <kbd>Space</kbd> để xem nghĩa</span>
+                </div>
+              </div>
+
+              <div class="card-face card-back">
+                <div class="card-meta">
+                  <div class="back-mini-kanji">
+                    <span id="back-kanji-small" class="kanji-mini">駐</span>
+                    <span class="meta-location" id="back-location">Tuần 1 · Ngày 1</span>
+                  </div>
+                  <button id="flip-back-btn" class="text-btn" type="button">Lật lại mặt chữ</button>
+                </div>
+
+                <div class="back-summary">
+                  <div class="back-hv-row">
+                    <span id="back-hanviet" class="hanviet-badge">TRÚ</span>
+                    <span id="back-reading" class="reading-pill">ちゅう</span>
+                  </div>
+                  <h2 id="back-meaning" class="back-meaning">Đỗ xe, dừng lại, lưu trú</h2>
+                </div>
+
+                <div class="words-section">
+                  <div class="words-label">Từ vựng ghép tiêu biểu</div>
+                  <div id="back-words-list" class="words-list"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <article id="breakdown-card" class="breakdown-card is-hidden" aria-live="polite">
+            <div class="breakdown-header">
+              <div class="breakdown-identity">
+                <span id="bd-kanji" class="bd-kanji">駐</span>
+                <div>
+                  <div class="bd-tags">
+                    <span class="bd-badge">Phân tích Chiết tự</span>
+                    <span id="bd-hanviet" class="hanviet-badge">TRÚ</span>
+                    <span id="bd-reading" class="reading-pill">ちゅう</span>
+                  </div>
+                  <h2 id="bd-meaning" class="bd-meaning">Đỗ xe, dừng lại, lưu trú</h2>
+                </div>
+              </div>
+              <button id="bd-back-to-card-btn" class="text-btn" type="button">← Quay lại thẻ</button>
+            </div>
+
+            <div class="breakdown-grid">
+              <section class="bd-block">
+                <h3 class="bd-block-title">1. Chiết tự · Cấu tạo bộ thủ</h3>
+                <div id="bd-parts" class="bd-parts"></div>
+              </section>
+
+              <section class="bd-block">
+                <h3 class="bd-block-title">2. Nguồn gốc hình thành</h3>
+                <p id="bd-origin" class="bd-text"></p>
+              </section>
+
+              <section class="bd-block bd-block-mnemonic">
+                <h3 class="bd-block-title">3. Câu logic dễ nhớ</h3>
+                <p id="bd-mnemonic" class="bd-mnemonic-text"></p>
+              </section>
+
+              <section class="bd-block">
+                <h3 class="bd-block-title">4. Từ ghép ghi nhớ nhanh</h3>
+                <div id="bd-words" class="bd-words-inline"></div>
+              </section>
+            </div>
+
+            <div class="breakdown-actions">
+              <button id="bd-keep-forgot-btn" class="btn-velvet" type="button">
+                Lưu mục Chưa nhớ &amp; Tiếp tục →
+              </button>
+              <button id="bd-mark-known-btn" class="btn-white" type="button">
+                Đã hiểu, đánh dấu nhớ ✓
+              </button>
+            </div>
+          </article>
+
+          <div id="card-controls" class="card-controls">
+            <div class="eval-actions">
+              <button id="forgot-btn" class="btn-velvet" type="button">
+                <span>Chưa nhớ · Xem chiết tự</span>
+                <kbd>2</kbd>
+              </button>
+              <button id="known-btn" class="btn-white" type="button">
+                <span>Đã nhớ</span>
+                <kbd>1</kbd>
+              </button>
+            </div>
+
+            <div class="nav-actions">
+              <button id="prev-btn" class="nav-btn" type="button">← Thẻ trước</button>
+              <button id="flip-btn" class="nav-btn" type="button">Lật thẻ (<kbd>Space</kbd>)</button>
+              <button id="next-btn" class="nav-btn" type="button">Thẻ sau →</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="list-view" class="list-view is-hidden">
+          <div id="kanji-grid" class="kanji-grid"></div>
+        </div>
+      </section>
+
+      <!-- MODULE 2: 214 BỘ THỦ -->
+      <section id="module-radicals" class="module-panel" aria-label="Học 214 Bộ thủ">
+        <div class="curriculum-bar">
+          <div class="week-row">
+            <span class="selector-label">Nhóm nét</span>
+            <div id="rad-stroke-pills" class="pill-group" role="tablist" aria-label="Lọc bộ thủ theo số nét"></div>
+          </div>
+        </div>
+
+        <div class="study-toolbar">
+          <div class="toolbar-left">
+            <div class="segmented" role="group" aria-label="Lọc bộ thủ">
+              <button class="seg-btn is-active" data-rad-filter="all" type="button">
+                Tất cả (<span id="rad-filter-all-count">214</span>)
+              </button>
+              <button class="seg-btn" data-rad-filter="forgot" type="button">
+                Chưa nhớ (<span id="rad-filter-forgot-count">0</span>)
+              </button>
+            </div>
+
+            <button id="rad-shuffle-btn" class="ghost-btn" type="button" title="Xáo trộn thứ tự bộ thủ">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+              </svg>
+              <span>Trộn thẻ</span>
+            </button>
+          </div>
+
+          <div class="toolbar-right">
+            <div class="segmented" role="group" aria-label="Chế độ xem bộ thủ">
+              <button class="seg-btn is-active" data-rad-view="flashcard" type="button">Lật thẻ</button>
+              <button class="seg-btn" data-rad-view="list" type="button">Danh sách</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="rad-empty-state" class="empty-state is-hidden">
+          <div class="empty-box">
+            <p class="empty-kanji">部</p>
+            <h3>Không có bộ thủ nào trong mục "Chưa nhớ"</h3>
+            <p>Bạn đã ôn xong hoặc chưa đánh dấu bộ thủ nào là chưa nhớ trong nhóm nét này.</p>
+            <button id="rad-reset-filter-btn" class="btn-velvet" type="button">Xem tất cả bộ thủ</button>
+          </div>
+        </div>
+
+        <div id="rad-flashcard-view" class="study-stage">
+          <div class="deck-progress">
+            <div class="deck-progress-info">
+              <span id="rad-deck-context-label">214 Bộ thủ Khang Hi</span>
+              <span id="rad-deck-counter">1 / 214</span>
+            </div>
+            <div class="deck-progress-track">
+              <div id="rad-deck-progress-fill" class="deck-progress-fill"></div>
+            </div>
+          </div>
+
+          <div id="rad-card-perspective" class="card-perspective">
+            <div id="rad-flashcard" class="flashcard" tabindex="0" role="button" aria-label="Thẻ bộ thủ, bấm để lật">
+              <div class="card-face card-front">
+                <div class="card-meta">
+                  <span class="meta-location" id="rad-front-location">Bộ #1 · 1 nét</span>
+                  <span class="meta-status" id="rad-front-status"></span>
+                </div>
+
+                <div class="front-center front-center-col">
+                  <div id="rad-front-char" class="kanji-hero">一</div>
+                  <div id="rad-front-variants" class="radical-variants-pill is-hidden"></div>
+                </div>
+
+                <div class="card-footer-hint">
+                  <span>Bấm vào thẻ hoặc nhấn <kbd>Space</kbd> để xem nghĩa</span>
+                </div>
+              </div>
+
+              <div class="card-face card-back">
+                <div class="card-meta">
+                  <div class="back-mini-kanji">
+                    <span id="rad-back-char-small" class="kanji-mini">一</span>
+                    <span class="meta-location" id="rad-back-location">Bộ #1 · 1 nét</span>
+                  </div>
+                  <button id="rad-flip-back-btn" class="text-btn" type="button">Lật lại mặt chữ</button>
+                </div>
+
+                <div class="rad-back-top">
+                  <div class="rad-back-info">
+                    <div class="back-hv-row">
+                      <span id="rad-back-hanviet" class="hanviet-badge">NHẤT</span>
+                      <span id="rad-back-variants" class="reading-pill is-hidden"></span>
+                    </div>
+                    <h2 id="rad-back-meaning" class="back-meaning">Số một, khởi đầu</h2>
+                  </div>
+                  <div id="rad-back-svg" class="rad-mini-svg-box"></div>
+                </div>
+
+                <div class="words-section">
+                  <div class="words-label">Chữ Hán tiêu biểu chứa bộ thủ này</div>
+                  <div id="rad-back-examples" class="bd-words-inline"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RADICAL BREAKDOWN CARD (Visual origin + SVG + mnemonic) -->
+          <article id="rad-breakdown-card" class="breakdown-card is-hidden" aria-live="polite">
+            <div class="breakdown-header">
+              <div class="breakdown-identity">
+                <span id="rad-bd-char" class="bd-kanji">一</span>
+                <div>
+                  <div class="bd-tags">
+                    <span class="bd-badge">Nguồn gốc &amp; Hình ảnh</span>
+                    <span id="rad-bd-hanviet" class="hanviet-badge">NHẤT</span>
+                    <span id="rad-bd-meta" class="reading-pill">Bộ #1 · 1 nét</span>
+                  </div>
+                  <h2 id="rad-bd-meaning" class="bd-meaning">Số một, khởi đầu</h2>
+                </div>
+              </div>
+              <button id="rad-bd-back-btn" class="text-btn" type="button">← Quay lại thẻ</button>
+            </div>
+
+            <div class="breakdown-grid">
+              <section class="bd-block">
+                <h3 class="bd-block-title">1. Hình tượng gốc → Bộ thủ hiện đại</h3>
+                <div class="radical-visual-stage">
+                  <div class="radical-svg-wrap">
+                    <div id="rad-bd-svg" class="radical-svg-box"></div>
+                    <span class="radical-caption">Hình tượng cổ</span>
+                  </div>
+                  <span class="radical-evo-arrow" aria-hidden="true">→</span>
+                  <div class="radical-modern-wrap">
+                    <div id="rad-bd-modern" class="radical-modern-box">一</div>
+                    <span class="radical-caption" id="rad-bd-variants-label">Biến thể: Không</span>
+                  </div>
+                </div>
+              </section>
+
+              <section class="bd-block">
+                <h3 class="bd-block-title">2. Nguồn gốc hình thành</h3>
+                <p id="rad-bd-origin" class="bd-text"></p>
+              </section>
+
+              <section class="bd-block bd-block-mnemonic">
+                <h3 class="bd-block-title">3. Câu logic dễ nhớ</h3>
+                <p id="rad-bd-mnemonic" class="bd-mnemonic-text"></p>
+              </section>
+
+              <section class="bd-block">
+                <h3 class="bd-block-title">4. Chữ Hán tiêu biểu chứa bộ này</h3>
+                <div id="rad-bd-examples" class="bd-words-inline"></div>
+              </section>
+            </div>
+
+            <div class="breakdown-actions">
+              <button id="rad-bd-keep-forgot-btn" class="btn-velvet" type="button">
+                Lưu mục Chưa nhớ &amp; Tiếp tục →
+              </button>
+              <button id="rad-bd-mark-known-btn" class="btn-white" type="button">
+                Đã hiểu, đánh dấu nhớ ✓
+              </button>
+            </div>
+          </article>
+
+          <div id="rad-card-controls" class="card-controls">
+            <div class="eval-actions">
+              <button id="rad-forgot-btn" class="btn-velvet" type="button">
+                <span>Chưa nhớ · Xem nguồn gốc &amp; hình</span>
+                <kbd>2</kbd>
+              </button>
+              <button id="rad-known-btn" class="btn-white" type="button">
+                <span>Đã nhớ</span>
+                <kbd>1</kbd>
+              </button>
+            </div>
+
+            <div class="nav-actions">
+              <button id="rad-prev-btn" class="nav-btn" type="button">← Thẻ trước</button>
+              <button id="rad-flip-btn" class="nav-btn" type="button">Lật thẻ (<kbd>Space</kbd>)</button>
+              <button id="rad-next-btn" class="nav-btn" type="button">Thẻ sau →</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="rad-list-view" class="list-view is-hidden">
+          <div id="rad-grid" class="kanji-grid"></div>
+        </div>
+      </section>
+
+      <!-- MODULE 3: VOCABULARY (PLACEHOLDER READY FOR DATA) -->
+      <section id="module-vocab" class="module-panel" aria-label="Học Từ vựng">
+        <div class="placeholder-panel">
+          <div class="placeholder-header">
+            <span class="bd-badge">Từ vựng</span>
+            <h2>Lộ trình Từ vựng theo Tuần</h2>
+            <p>Khung giao diện đã đồng bộ theo hệ thống 6 tuần. Khi bạn gửi dữ liệu từ vựng, module sẽ tự động kích hoạt chế độ lật thẻ &amp; lọc từ chưa nhớ tương tự Chữ Hán.</p>
+          </div>
+          <div class="placeholder-weeks" id="vocab-weeks-preview"></div>
+          <div class="placeholder-footer">
+            <button class="btn-velvet switch-to-kanji-btn" type="button">← Quay lại học Chữ Hán</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 4: GRAMMAR (PLACEHOLDER READY FOR DATA) -->
+      <section id="module-grammar" class="module-panel" aria-label="Học Ngữ pháp">
+        <div class="placeholder-panel">
+          <div class="placeholder-header">
+            <span class="bd-badge">Ngữ pháp</span>
+            <h2>Lộ trình Ngữ pháp theo Tuần</h2>
+            <p>Cấu trúc mẫu câu, cách chia và ví dụ sẽ được bố trí theo từng tuần và ngày học trong khung nền đen · đỏ nhung tối giản.</p>
+          </div>
+          <div class="placeholder-weeks" id="grammar-weeks-preview"></div>
+          <div class="placeholder-footer">
+            <button class="btn-velvet switch-to-kanji-btn" type="button">← Quay lại học Chữ Hán</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Search Modal -->
+  <div id="search-modal" class="modal-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="search-title">Tìm kiếm nhanh trong 285 Chữ Hán &amp; 214 Bộ thủ</h3>
+        <button id="close-search-btn" class="text-btn" type="button">Đóng <kbd>Esc</kbd></button>
+      </div>
+      <div class="search-input-wrap">
+        <input
+          id="search-input"
+          type="text"
+          placeholder="Nhập chữ Hán, bộ thủ, âm Hán Việt (vd: TRÚ, NHÂN), Hiragana hoặc nghĩa..."
+          autocomplete="off"
+        />
+      </div>
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- Data Files: 6 Weeks Kanji + 214 Radicals + SVG Art -->
+  <script src="data/week1.js"></script>
+  <script src="data/week2.js"></script>
+  <script src="data/week3.js"></script>
+  <script src="data/week4.js"></script>
+  <script src="data/week5.js"></script>
+  <script src="data/week6.js"></script>
+  <script src="data/radicals1.js"></script>
+  <script src="data/radicals2.js"></script>
+  <script src="data/radicals3.js"></script>
+  <script src="data/radical-art.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
