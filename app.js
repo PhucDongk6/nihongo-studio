@@ -51,6 +51,10 @@
     },
     totalKanjiBadge: document.getElementById("total-kanji-badge"),
     totalRadicalsBadge: document.getElementById("total-radicals-badge"),
+    mobileKanjiBadge: document.getElementById("mobile-kanji-badge"),
+    mobileRadicalsBadge: document.getElementById("mobile-radicals-badge"),
+    mobileMenuBtn: document.getElementById("mobile-menu-btn"),
+    mobileNavDrawer: document.getElementById("mobile-nav-drawer"),
     globalProgressText: document.getElementById("global-progress-text"),
     weekPills: document.getElementById("week-pills"),
     dayPills: document.getElementById("day-pills"),
@@ -238,6 +242,8 @@
     const allKanji = getAllItems();
     el.totalKanjiBadge.textContent = allKanji.length;
     el.totalRadicalsBadge.textContent = radicals.length;
+    if (el.mobileKanjiBadge) el.mobileKanjiBadge.textContent = allKanji.length;
+    if (el.mobileRadicalsBadge) el.mobileRadicalsBadge.textContent = radicals.length;
 
     if (state.module === "radicals") {
       const knownRads = radicals.filter((r) => state.rad.progress[r.num] === "known").length;
@@ -904,6 +910,15 @@
     });
   }
 
+  function toggleMobileMenu(forceOpen) {
+    if (!el.mobileNavDrawer || !el.mobileMenuBtn) return;
+    const isHidden = el.mobileNavDrawer.classList.contains("is-hidden");
+    const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : isHidden;
+    el.mobileNavDrawer.classList.toggle("is-hidden", !shouldOpen);
+    el.mobileMenuBtn.classList.toggle("is-open", shouldOpen);
+    el.mobileMenuBtn.setAttribute("aria-expanded", String(shouldOpen));
+  }
+
   function switchModule(moduleName) {
     state.module = moduleName;
     el.moduleTabs.forEach((tab) => {
@@ -912,6 +927,7 @@
     Object.entries(el.modulePanels).forEach(([key, panel]) => {
       panel.classList.toggle("is-active", key === moduleName);
     });
+    toggleMobileMenu(false);
     renderGlobalProgress();
   }
 
@@ -926,6 +942,23 @@
   // Event Listeners
   el.moduleTabs.forEach((tab) => {
     tab.addEventListener("click", () => switchModule(tab.dataset.module));
+  });
+
+  if (el.mobileMenuBtn) {
+    el.mobileMenuBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleMobileMenu();
+    });
+  }
+
+  document.addEventListener("click", (e) => {
+    if (
+      el.mobileNavDrawer &&
+      !el.mobileNavDrawer.classList.contains("is-hidden") &&
+      !e.target.closest(".topbar")
+    ) {
+      toggleMobileMenu(false);
+    }
   });
 
   document.querySelectorAll(".switch-to-kanji-btn").forEach((btn) => {
@@ -1033,6 +1066,10 @@
   document.addEventListener("keydown", (e) => {
     const searchOpen = !el.searchModal.classList.contains("is-hidden");
     if (e.key === "Escape") {
+      if (el.mobileNavDrawer && !el.mobileNavDrawer.classList.contains("is-hidden")) {
+        toggleMobileMenu(false);
+        return;
+      }
       if (searchOpen) {
         closeSearch();
         return;

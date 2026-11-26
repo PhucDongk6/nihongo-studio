@@ -43,6 +43,13 @@ body {
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+.app-shell {
+  width: 100%;
+  overflow-x: hidden;
 }
 
 button {
@@ -1267,18 +1274,118 @@ kbd {
   color: var(--text-muted);
 }
 
-@media (max-width: 680px) {
+/* Mobile Hamburger Button & Drawer */
+.mobile-menu-btn {
+  display: none;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  color: var(--text);
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.mobile-menu-btn:hover,
+.mobile-menu-btn.is-open {
+  border-color: var(--velvet);
+  background: var(--velvet-tint);
+}
+
+.mobile-nav-drawer {
+  display: none;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1.5px solid var(--velvet);
+  background: var(--surface);
+  padding: 10px 14px 14px;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mobile-nav-drawer .module-tab {
+  width: 100%;
+  justify-content: space-between;
+  padding: 11px 14px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-2);
+  border-radius: 10px;
+}
+
+.mobile-nav-drawer .module-tab.is-active {
+  border-color: var(--velvet);
+  background: var(--velvet-tint);
+}
+
+.mobile-nav-drawer .module-tab.is-active::after {
+  display: none;
+}
+
+@media (max-width: 860px) {
   .topbar-inner {
     padding: 10px 14px;
+    flex-wrap: nowrap;
+    gap: 10px;
   }
 
-  .module-tab.is-active::after {
-    bottom: -6px;
+  .brand-sub {
+    display: none;
+  }
+
+  .module-tabs {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .mobile-nav-drawer {
+    display: flex;
+  }
+
+  .progress-label,
+  .search-btn-label,
+  .icon-btn kbd {
+    display: none;
+  }
+
+  .progress-pill {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+
+  .icon-btn {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 10px;
+  }
+}
+
+@media (max-width: 680px) {
+  .main-container {
+    padding: 16px 14px 44px;
+  }
+
+  .curriculum-bar {
+    padding: 12px;
+  }
+
+  .selector-label {
+    min-width: 100%;
   }
 
   .card-face,
   .flashcard {
-    min-height: 390px;
+    min-height: 370px;
+    padding: 18px;
+  }
+
+  .breakdown-card {
+    padding: 18px;
   }
 
   .word-row {
@@ -1289,5 +1396,21 @@ kbd {
   .eval-actions,
   .breakdown-actions {
     grid-template-columns: 1fr;
+  }
+
+  .eval-actions kbd,
+  .nav-btn kbd,
+  .card-footer-hint kbd {
+    display: none;
+  }
+
+  .radical-svg-box,
+  .radical-modern-box {
+    width: 96px;
+    height: 96px;
+  }
+
+  .radical-modern-box {
+    font-size: 3.1rem;
   }
 }

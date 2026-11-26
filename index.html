@@ -50,11 +50,45 @@
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
-            <span>Tìm kiếm</span>
+            <span class="search-btn-label">Tìm kiếm</span>
             <kbd>/</kbd>
+          </button>
+          <button
+            id="mobile-menu-btn"
+            class="mobile-menu-btn"
+            type="button"
+            aria-label="Mở menu học tập"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
           </button>
         </div>
       </div>
+
+      <!-- Mobile Hamburger Drawer -->
+      <nav id="mobile-nav-drawer" class="mobile-nav-drawer is-hidden" aria-label="Menu phân mục trên điện thoại">
+        <button class="module-tab is-active" data-module="kanji" type="button">
+          <span>Chữ Hán</span>
+          <span class="tab-count" id="mobile-kanji-badge">285</span>
+        </button>
+        <button class="module-tab" data-module="radicals" type="button">
+          <span>214 Bộ thủ</span>
+          <span class="tab-count" id="mobile-radicals-badge">214</span>
+        </button>
+        <button class="module-tab" data-module="vocab" type="button">
+          <span>Từ vựng</span>
+          <span class="tab-soon">Sắp tới</span>
+        </button>
+        <button class="module-tab" data-module="grammar" type="button">
+          <span>Ngữ pháp</span>
+          <span class="tab-soon">Sắp tới</span>
+        </button>
+      </nav>
     </header>
 
     <!-- Main Content -->
